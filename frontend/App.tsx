@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Button, StyleSheet, Text, View } from 'react-native';
+import FixlyScreens from './FixlyScreens';
 
 const apiBaseUrl =
   process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:8000';
@@ -7,6 +8,7 @@ const apiBaseUrl =
 export default function App() {
   const [message, setMessage] = useState('Press the button to test the app.');
   const [loading, setLoading] = useState(false);
+  const [showCustomerScreens, setShowCustomerScreens] = useState(false);
 
   async function handlePress() {
     setLoading(true);
@@ -35,7 +37,20 @@ export default function App() {
     }
 
   }
-
+  if (showCustomerScreens) {
+    return (
+      <View style={{ flex: 1 }}>
+        <FixlyScreens />
+        <View style={{ paddingHorizontal: 24, paddingTop: 8, paddingBottom: 32 }}>
+          <Button
+            title="Back to API demo"
+            onPress={() => setShowCustomerScreens(false)}
+            color="#087F8C"
+          />
+        </View>
+      </View>
+    );
+  }
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Fixly</Text>
@@ -49,6 +64,13 @@ export default function App() {
         onPress={handlePress}
         color="#087F8C"
       />
+            <View style={{ marginTop: 16 }}>
+        <Button
+          title="Open customer screens"
+          onPress={() => setShowCustomerScreens(true)}
+          color="#087F8C"
+        />
+      </View>
     </View>
   );
 }
